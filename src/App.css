@@ -56,7 +56,6 @@ h1 {
   border-color: #667eea;
 }
 
-/* BUG 11: Wrong selector */
 .input-section > button {
   padding: 12px 24px;
   background: #667eea;
@@ -138,7 +137,6 @@ button:hover {
   color: #333;
 }
 
-/* BUG 12: Wrong class name */
 .task-completed {
   text-decoration: line-through;
   color: #999;

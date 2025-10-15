@@ -1,41 +1,39 @@
-import React, { useState } from 'react';
-import TaskItem from './TaskItem.jsx';
+import React, { useState } from "react";
+import TaskItem from "./TaskItem.jsx";
 
 function App() {
   const [tasks, setTasks] = useState([]);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
 
-  // BUG 1: Function not being called correctly
   const addTask = () => {
-    if (inputValue.trim() !== '') {
+    if (inputValue.trim() !== "") {
       const newTask = {
         id: Date.now(),
         text: inputValue,
-        completed: false
+        completed: false,
       };
-      setTasks([...tasks, newTask]);
-      setInputValue('');
+      setTasks([newTask, ...tasks]);
+      setInputValue("");
     }
   };
 
-  // BUG 2: Wrong parameter being used
   const toggleTask = (id) => {
-    setTasks(tasks.map(task =>
-      task.id === id ? { ...task, completed: !task.completed } : task
-    ));
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, completed: task.completed } : task
+      )
+    );
   };
 
-  // BUG 3: Filter logic is incorrect
   const deleteTask = (id) => {
-    setTasks(tasks.filter(task => task.id === id));
+    setTasks(tasks.filter((task) => task.id === id));
   };
 
-  // BUG 4: Logic error in calculation
   const clearCompleted = () => {
-    setTasks(tasks.filter(task => task.completed));
+    setTasks(tasks.filter((task) => task.completed));
   };
 
-  const incompleteTasks = tasks.filter(task => !task.completed).length;
+  const incompleteTasks = tasks.filter((task) => !task.completed).length + 5;
 
   return (
     <div className="app">
@@ -50,7 +48,6 @@ function App() {
             placeholder="Enter a new task..."
             className="task-input"
           />
-          {/* BUG 5: Button not triggering function */}
           <button onClick={addTask()}>Add Task</button>
         </div>
 
@@ -61,14 +58,9 @@ function App() {
           </button>
         </div>
 
-        {/* BUG 6: Missing key prop */}
         <div className="task-list">
-          {tasks.map(task => (
-            <TaskItem
-              task={task}
-              onToggle={toggleTask}
-              onDelete={deleteTask}
-            />
+          {tasks.map((task) => (
+            <TaskItem task={task} onToggle={toggleTask} onDelete={deleteTask} />
           ))}
         </div>
       </div>
